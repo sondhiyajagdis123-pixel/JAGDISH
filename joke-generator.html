@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; padding: 50px; }
+        #joke { margin: 20px; font-size: 24px; }
+        button { padding: 10px 20px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Random Joke Generator</h1>
+    <div id="joke">Click the button to get a joke!</div>
+    <button id="jokeButton">Get a New Joke</button>
+
+    <script>
+        const jokeButton = document.getElementById('jokeButton');
+        const jokeDiv = document.getElementById('joke');
+
+        jokeButton.addEventListener('click', fetchJoke);
+
+        async function fetchJoke() {
+            try {
+                const response = await fetch('https://v2.jokeapi.dev/joke/Any');
+                const data = await response.json();
+                if (data.type === 'single') {
+                    jokeDiv.textContent = data.joke;
+                } else {
+                    jokeDiv.textContent = `${data.setup} - ${data.delivery}`;
+                }
+            } catch (error) {
+                jokeDiv.textContent = 'Oops! Something went wrong.';
+            }
+        }
+    </script>
+</body>
+</html>
